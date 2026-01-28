@@ -265,23 +265,25 @@ export default function Quiniela() {
   ========================= */
   return (
     <div
-      className="min-h-screen flex justify-center py-10"
+      className="min-h-screen w-full flex justify-center"
       style={{
-        backgroundImage: `url(${fondo})`,
-        backgroundSize: "cover"
+       backgroundImage: `url(${fondo})`,
+       backgroundSize: "cover",
+       backgroundPosition: "center",
+       backgroundRepeat: "no-repeat"
       }}
     >
-      <header className="flex justify-center sm:absolute sm:top-4 sm:left-4 w-full sm:w-auto mb-4 sm:mb-0">
+      <header className="flex justify-center sm:absolute sm:top-4 sm:left-4 w-auto mb-4 sm:mb-0">
   <img
     src={logo}
-    className="w-14 sm:w-20"
+    className="w-14 sm:w-20 h-auto object-contain"
   />
 </header>
 
 
-      <div className="absolute top-4 right-4 sm:top-4 sm:right-4">
+      <div className="absolute top-1 right-1 sm:top-4 sm:right-4">
         {!isAdmin ? (
-          <button onClick={loginAdmin} className="bg-yellow-400 px-4 py-2">
+          <button onClick={loginAdmin} className="bg-yellow-400 px-0.1 py-0.1">
             Admin
           </button>
         ) : (
@@ -291,7 +293,7 @@ export default function Quiniela() {
         )}
       </div>
 
-      <div className="bg-gray-800 text-white p-6 rounded-xl w-full max-w-3xl">
+      <div className="bg-gray-800 text-white p-4 sm:p-6 rounded-xl w-full max-w-3xl mx-2">
         <h1 className="text-3xl text-center mb-4">⚽ Quinielas MVP ⚽</h1>
 
          {!isAdmin && fechaCierre && (
